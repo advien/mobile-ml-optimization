@@ -1,0 +1,19 @@
+# Core ML
+torch>=2.2,<2.9
+transformers>=4.40
+datasets>=2.19
+scikit-learn>=1.4
+
+# Data / numerics
+numpy>=1.26,<3
+pandas>=2.2
+
+# Optimization / export / inference
+onnx>=1.16
+onnxruntime>=1.18
+
+# Benchmarking / reporting
+matplotlib>=3.8
+plotly>=5.22
+psutil>=5.9
+tqdm>=4.66
