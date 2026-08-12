@@ -79,7 +79,14 @@ single-sample (batch=1).
 | structured_onnx_fp32 | 0.8872 | 0.8872 | 16.32 | 5.32 | 0.575 | 0.660 | 468 | 0.625 |
 | **structured_onnx_int8** | **0.8885** | **0.8885** | **4.17** | 4.82 | **0.367** | 0.427 | 455 | **0.312** |
 
-**Charts:** `reports/latency_vs_quality.png`, `reports/size_bar.png`, `reports/latency_bar.png`
+![Quality vs latency trade-off](reports/latency_vs_quality.png)
+
+*`structured_onnx_int8` sits top-left — highest quality at the lowest latency.*
+
+<p align="center">
+  <img src="reports/size_bar.png" width="49%" alt="Artifact size by variant" />
+  <img src="reports/latency_bar.png" width="49%" alt="p50/p95 latency by variant" />
+</p>
 
 **Deployment pick (mobile): `structured_onnx_int8`** — macro-F1 **0.8885** (the best
 of *all* variants), **4.0× smaller** (4.17 MB) and **4.1× faster** (p50 0.367 ms) than
@@ -144,6 +151,21 @@ py -3.11 -m venv .venv
 .venv/Scripts/python optimization/structured_prune.py # structured FFN prune + ONNX export
 .venv/Scripts/python benchmarks/run_all.py           # benchmark + report
 .venv/Scripts/python benchmarks/report.py            # re-render report from cached CSV
+```
+
+## Try it
+
+After the repro steps above, classify any phrase with the champion model:
+
+```bash
+.venv/Scripts/python predict.py "I am still waiting on my card?"
+```
+
+```
+query: "I am still waiting on my card?"   (model: structured_pruned)
+  card_arrival                 0.940
+  card_delivery_estimate       0.025
+  lost_or_stolen_card          0.008
 ```
 
 ## Business impact
